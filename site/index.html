@@ -37,6 +37,7 @@
         <nav class="sub-link-row" aria-label="Secondary pages">
           <a class="nav-link" href="./pricing/index.html" id="nav-pricing">Model Pricing</a>
           <a class="nav-link" href="./compare/index.html" id="nav-comparisons">Comparisons</a>
+          <button type="button" class="nav-link" id="btn-open-upi-modal" style="background:transparent; cursor:pointer;">Support (UPI)</button>
         </nav>
         <div class="currency-switch" role="group" aria-label="Display currency">
           <button type="button" class="currency-btn" data-currency="USD" aria-pressed="true" id="curr-usd">USD</button>
@@ -468,9 +469,9 @@
         <ul class="product-list" id="product-features"></ul>
       </div>
       <div class="product-action">
-        <div class="product-price" id="product-price">$19</div>
-        <div class="product-billing" id="product-billing">One-time download · MIT-friendly commercial use</div>
-        <a class="btn btn-primary" href="#kit-preview" id="product-cta">Preview Python Kit</a>
+        <div class="product-price" id="product-price">₹299</div>
+        <div class="product-billing" id="product-billing">One-time via UPI (or $19 global) · MIT-friendly commercial use</div>
+        <a class="btn btn-primary" href="#buy-kit" id="product-cta">Get Kit via UPI — ₹299</a>
         <button type="button" class="btn btn-sm" id="btn-open-kit-modal">Inspect Modules</button>
       </div>
     </section>
@@ -487,6 +488,19 @@
       </div>
       <p class="section-desc" id="kit-modal-desc" style="font-size:14px;"></p>
       <ul class="modal-list" id="kit-modal-features"></ul>
+
+      <div class="upi-box" id="kit-upi-box" hidden>
+        <div class="upi-qr-frame">
+          <img id="kit-upi-qr-img" src="./assets/upi-qr-299.svg" width="196" height="196" alt="UPI QR code to pay ₹299 for the TokenLedger Python Kit" />
+        </div>
+        <div class="vpa-copy-row">
+          <code id="kit-upi-vpa">akshitgupta8377@okaxis</code>
+          <button type="button" class="btn btn-sm" id="btn-copy-kit-vpa">Copy UPI ID</button>
+        </div>
+        <a class="btn btn-primary" id="kit-upi-pay-link" href="#">Pay ₹299 in UPI App</a>
+        <p class="upi-note" id="kit-upi-note"><strong>Step 1:</strong> Pay ₹299 via any UPI app (GPay, PhonePe, Paytm, BHIM). <strong>Step 2:</strong> Put your email or GitHub username in the UPI payment note so I can send <code>llm-cost-guardrail-kit-v1.0.zip</code> promptly.</p>
+      </div>
+
       <div class="savings-banner" style="font-size:13px;" id="kit-modal-status">
         <span>Checkout link coming soon. All core workbench calculators, RAG chunker, optimizer, and pricing pages on this site remain free.</span>
       </div>
@@ -497,11 +511,48 @@
     </div>
   </dialog>
 
+  <dialog class="modal" id="upi-modal" aria-labelledby="upi-modal-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <div class="product-kicker" style="margin-bottom:4px;">Support via UPI (0% Fees)</div>
+          <h2 class="section-title" id="upi-modal-title" style="font-size:20px;">Support TokenLedger</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-close-upi-modal" aria-label="Close modal">Close</button>
+      </div>
+      <p class="section-desc" style="font-size:14px;">TokenLedger is free and browser-local. If it saved you time or API spend, you can leave a small tip directly via any Indian UPI app.</p>
+
+      <div class="preset-row" id="upi-amount-presets" role="group" aria-label="Tip amount presets" style="justify-content:center; margin-top:14px;">
+        <button type="button" class="preset-btn" data-upi-amount="49" id="upi-preset-49">₹49</button>
+        <button type="button" class="preset-btn active" data-upi-amount="99" id="upi-preset-99">₹99</button>
+        <button type="button" class="preset-btn" data-upi-amount="199" id="upi-preset-199">₹199</button>
+        <button type="button" class="preset-btn" data-upi-amount="any" id="upi-preset-any">Any Amount</button>
+      </div>
+
+      <div class="upi-box" id="support-upi-box">
+        <div class="upi-qr-frame">
+          <img id="upi-qr-img" src="./assets/upi-qr-99.svg" width="196" height="196" alt="UPI QR code for akshitgupta8377@okaxis" />
+        </div>
+        <div class="vpa-copy-row">
+          <code id="support-upi-vpa">akshitgupta8377@okaxis</code>
+          <button type="button" class="btn btn-sm" id="btn-copy-vpa">Copy UPI ID</button>
+        </div>
+        <a class="btn btn-primary" id="upi-pay-link" href="#">Open in UPI App (₹99)</a>
+        <p class="upi-note">Works with Google Pay, PhonePe, Paytm, BHIM, and all UPI apps. Verify payee name in your app before approving.</p>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btn-close-upi-modal-2">Close</button>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-links">
         <a href="./pricing/index.html">Model Pricing Index</a>
         <a href="./compare/index.html">Model Comparison Directory</a>
+        <button type="button" class="upi-inline-link" id="btn-footer-upi">Support (UPI)</button>
         <a href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json" target="_blank" rel="noopener noreferrer">LiteLLM Pricing Source</a>
         <a href="./sitemap.xml">Sitemap</a>
       </div>

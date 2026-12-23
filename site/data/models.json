@@ -2,7 +2,7 @@
   "schema_version": 2,
   "source": "BerriAI/litellm (model_prices_and_context_window.json)",
   "source_url": "https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json",
-  "updated_at": "2026-12-23T19:16:07Z",
+  "updated_at": "2026-12-23T19:22:13Z",
   "chat_count": 63,
   "embedding_count": 13,
   "chat_models": [

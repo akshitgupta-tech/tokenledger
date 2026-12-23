@@ -2,16 +2,25 @@
   "site_url": "https://akshitgupta-tech.github.io/tokenledger",
   "site_name": "TokenLedger",
   "tagline": "Live LLM API Cost, Caching, RAG Chunking & GPU Break-Even Workbench",
+  "upi": {
+    "enabled": true,
+    "vpa": "akshitgupta8377@okaxis",
+    "payee_name": "Akshit Gupta",
+    "kit_price_inr": 299,
+    "support_presets_inr": [49, 99, 199],
+    "fulfillment_email": "",
+    "fulfillment_note": "Add your email or GitHub username in the UPI payment note so I can send llm-cost-guardrail-kit-v1.0.zip promptly."
+  },
   "product": {
     "title": "LLM Cost-Guardrail & RAG Python Kit",
     "version": "1.1",
-    "price": "$19",
-    "billing_note": "One-time download · MIT-friendly commercial use",
+    "price": "₹299",
+    "billing_note": "One-time via UPI (or $19 global) · MIT-friendly commercial use",
     "tagline": "Zero-dependency Python 3.10+ toolkit for atomic LLM spend caps, cache-write & long-context math, multi-turn session simulation, RAG chunking, and lossless JSON token compaction.",
     "checkout_url": "https://polar.sh",
     "configured": false,
     "cta_label": "Get the Python Kit — $19",
-    "unconfigured_label": "Preview Included Modules",
+    "unconfigured_label": "Get Kit via UPI — ₹299",
     "features": [
       "cost_guard.py — Atomic thread-safe USD budget caps, cache read/write + >200k long-context tiering, multi-turn session estimation, and resilient JSONL logging",
       "rag_chunker.py — Recursive, Markdown-section, and sentence-aware chunkers plus strict token-budget context window packing",

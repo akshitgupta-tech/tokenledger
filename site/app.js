@@ -1003,10 +1003,46 @@ Do not wrap output in extra commentary or markdown fences.`;
     `;
   }
 
+  function buildUpiUri(vpa, payeeName, amount, note) {
+    if (!vpa || !/^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/.test(vpa)) return '#';
+    const params = [
+      `pa=${vpa}`,
+      `pn=${encodeURIComponent(payeeName || 'Akshit Gupta')}`,
+    ];
+    if (amount !== null && amount !== undefined && Number(amount) > 0) {
+      params.push(`am=${Math.round(Number(amount))}`);
+    }
+    params.push('cu=INR');
+    params.push(`tn=${encodeURIComponent(note || 'Support TokenLedger')}`);
+    return `upi://pay?${params.join('&')}`;
+  }
+
+  function applySupportUpiPreset(amountKey) {
+    const upi = state.monetization?.upi;
+    if (!upi || !upi.enabled) return;
+    const isAny = amountKey === 'any';
+    const amtNum = isAny ? null : Number(amountKey);
+    const svgFile = isAny ? './assets/upi-qr-any.svg' : `./assets/upi-qr-${amtNum}.svg`;
+    const img = $('upi-qr-img');
+    const link = $('upi-pay-link');
+    if (img) {
+      img.src = svgFile;
+      img.alt = `UPI QR code for ${upi.vpa}${amtNum ? ` (₹${amtNum})` : ''}`;
+    }
+    if (link) {
+      link.href = buildUpiUri(upi.vpa, upi.payee_name, amtNum, 'Support TokenLedger');
+      link.textContent = amtNum ? `Open in UPI App (₹${amtNum})` : 'Open in UPI App';
+    }
+    document.querySelectorAll('#upi-amount-presets .preset-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.upiAmount === String(amountKey));
+    });
+  }
+
   function renderMonetization() {
     const mon = state.monetization;
     if (!mon) return;
     const p = mon.product;
+    const upi = mon.upi;
     $('product-title').textContent = p.title;
     $('product-desc').textContent = p.tagline;
     $('product-price').textContent = p.price;
@@ -1021,16 +1057,39 @@ Do not wrap output in extra commentary or markdown fences.`;
 
     const cta = $('product-cta');
     const safeCheckout = safeExternalUrl(p.checkout_url);
+    const kitUpiBox = $('kit-upi-box');
     if (p.configured && safeCheckout !== '#') {
       cta.textContent = p.cta_label || `Buy — ${p.price}`;
       cta.href = safeCheckout;
       cta.target = '_blank';
       cta.rel = 'noopener noreferrer';
+      if (kitUpiBox) kitUpiBox.hidden = true;
       $('kit-modal-status').innerHTML = `<span>Ready for instant download on <a href="${escapeHtml(safeCheckout)}" target="_blank" rel="noopener noreferrer">${escapeHtml(safeCheckout)}</a>.</span>`;
       $('kit-modal-primary').textContent = p.cta_label || `Get Kit (${p.price})`;
       $('kit-modal-primary').href = safeCheckout;
       $('kit-modal-primary').target = '_blank';
       $('kit-modal-primary').rel = 'noopener noreferrer';
+    } else if (upi && upi.enabled && /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/.test(upi.vpa || '')) {
+      const kitAmt = Number(upi.kit_price_inr || 299);
+      cta.textContent = p.unconfigured_label || `Get Kit via UPI — ₹${kitAmt}`;
+      cta.href = '#buy-kit';
+      cta.addEventListener('click', (e) => {
+        e.preventDefault();
+        $('kit-modal').showModal();
+      });
+      if (kitUpiBox) {
+        kitUpiBox.hidden = false;
+        $('kit-upi-qr-img').src = `./assets/upi-qr-${kitAmt}.svg`;
+        $('kit-upi-qr-img').alt = `UPI QR code to pay ₹${kitAmt} for the TokenLedger Python Kit`;
+        $('kit-upi-vpa').textContent = upi.vpa;
+        const payLink = $('kit-upi-pay-link');
+        payLink.href = buildUpiUri(upi.vpa, upi.payee_name, kitAmt, 'TokenLedger Python Kit');
+        payLink.textContent = `Pay ₹${kitAmt} in UPI App`;
+        if (upi.fulfillment_note) {
+          $('kit-upi-note').innerHTML = `<strong>Step 1:</strong> Pay ₹${kitAmt} via any UPI app (GPay, PhonePe, Paytm, BHIM). <strong>Step 2:</strong> ${escapeHtml(upi.fulfillment_note)}`;
+        }
+      }
+      $('kit-modal-status').innerHTML = `<span>All core calculators, RAG chunker, optimizer, and pricing pages on this site remain free.</span>`;
     } else {
       cta.textContent = p.unconfigured_label || 'Preview Included Modules';
       cta.href = '#kit-preview';
@@ -1038,6 +1097,16 @@ Do not wrap output in extra commentary or markdown fences.`;
         e.preventDefault();
         $('kit-modal').showModal();
       });
+    }
+
+    if (upi && upi.enabled && /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+$/.test(upi.vpa || '')) {
+      $('support-upi-vpa').textContent = upi.vpa;
+      applySupportUpiPreset('99');
+    } else {
+      const hdrBtn = $('btn-open-upi-modal');
+      const ftrBtn = $('btn-footer-upi');
+      if (hdrBtn) hdrBtn.hidden = true;
+      if (ftrBtn) ftrBtn.hidden = true;
     }
 
     $('kit-modal-title').textContent = p.title;
@@ -1401,6 +1470,34 @@ Do not wrap output in extra commentary or markdown fences.`;
     $('btn-close-kit-modal').addEventListener('click', () => modal.close());
     $('btn-close-kit-modal-2').addEventListener('click', () => modal.close());
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.close(); });
+
+    const upiModal = $('upi-modal');
+    const openUpi = () => {
+      if (state.monetization?.upi?.enabled) upiModal.showModal();
+    };
+    $('btn-open-upi-modal').addEventListener('click', openUpi);
+    $('btn-footer-upi').addEventListener('click', openUpi);
+    $('btn-close-upi-modal').addEventListener('click', () => upiModal.close());
+    $('btn-close-upi-modal-2').addEventListener('click', () => upiModal.close());
+    upiModal.addEventListener('click', (e) => { if (e.target === upiModal) upiModal.close(); });
+
+    $('upi-amount-presets').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-upi-amount]');
+      if (!btn) return;
+      applySupportUpiPreset(btn.dataset.upiAmount);
+    });
+
+    const copyVpa = async () => {
+      const vpa = state.monetization?.upi?.vpa || 'akshitgupta8377@okaxis';
+      try {
+        await navigator.clipboard.writeText(vpa);
+        showToast(`Copied UPI ID: ${vpa}`);
+      } catch {
+        prompt('Copy UPI ID:', vpa);
+      }
+    };
+    $('btn-copy-vpa').addEventListener('click', copyVpa);
+    $('btn-copy-kit-vpa').addEventListener('click', copyVpa);
   }
 
   function downloadBlob(content, filename, mime) {
@@ -1434,8 +1531,18 @@ Do not wrap output in extra commentary or markdown fences.`;
       bindEvents();
       renderAll();
 
-      const hash = window.location.hash.replace('#', '');
-      if (['calculator', 'rag', 'optimizer', 'selfhost'].includes(hash)) switchTab(hash, false);
+      const applyHash = () => {
+        const hash = window.location.hash.replace('#', '');
+        if (['calculator', 'rag', 'optimizer', 'selfhost'].includes(hash)) {
+          switchTab(hash, false);
+        } else if (hash === 'support-upi' && state.monetization?.upi?.enabled) {
+          if (!$('upi-modal').open) $('upi-modal').showModal();
+        } else if (hash === 'buy-kit') {
+          if (!$('kit-modal').open) $('kit-modal').showModal();
+        }
+      };
+      applyHash();
+      window.addEventListener('hashchange', applyHash);
     } catch (err) {
       $('sync-status').textContent = 'Failed to load pricing data';
       $('matrix-count').textContent = `Error: ${err.message}`;

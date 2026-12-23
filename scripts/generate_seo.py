@@ -207,7 +207,8 @@ def kit_strip_html(product: dict[str, Any]) -> str:
     if product.get("configured") and checkout:
         cta = f'<a class="btn btn-primary" href="{html.escape(checkout)}" target="_blank" rel="noopener noreferrer">{html.escape(product.get("cta_label", "Get Python Kit"))}</a>'
     else:
-        cta = f'<a class="btn btn-primary" href="../index.html#product-strip">Inspect Python Kit ({html.escape(product["price"])})</a>'
+        cta_label = product.get("unconfigured_label", f"Get Kit via UPI — {product['price']}")
+        cta = f'<a class="btn btn-primary" href="../index.html#buy-kit">{html.escape(cta_label)}</a>'
     return f"""    <section class="product-strip">
       <div>
         <div class="product-kicker">Python Toolkit · Zero Dependencies</div>
@@ -412,6 +413,7 @@ def render_comparison_page(
         <a href="../index.html">TokenLedger Home</a>
         <a href="../pricing/index.html">Model Pricing Index</a>
         <a href="./index.html">Comparison Directory</a>
+        <a href="../index.html#support-upi">Support (UPI)</a>
         <a href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json" target="_blank" rel="noopener noreferrer">LiteLLM Pricing Source</a>
       </div>
       <div>{html.escape(disclosure)}</div>
@@ -576,6 +578,7 @@ def render_model_pricing_page(
         <a href="../index.html">TokenLedger Home</a>
         <a href="./index.html">All Model Pricing</a>
         <a href="../compare/index.html">Model Comparisons</a>
+        <a href="../index.html#support-upi">Support (UPI)</a>
         <a href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json" target="_blank" rel="noopener noreferrer">LiteLLM Pricing Source</a>
       </div>
       <div>{html.escape(disclosure)}</div>
