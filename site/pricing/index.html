@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.ethicalads.io; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <title>LLM Model API Pricing Index (10 Providers) — TokenLedger</title>
+  <meta name="description" content="Browse live per-1M-token API pricing, prompt cache rates, context windows, and monthly production costs for 60+ LLM models." />
+  <link rel="canonical" href="https://akshitgupta-tech.github.io/tokenledger/pricing/index.html" />
+  <meta property="og:title" content="LLM Model API Pricing Index (10 Providers) — TokenLedger" />
+  <meta property="og:description" content="Browse live per-1M-token API pricing, prompt cache rates, context windows, and monthly production costs for 60+ LLM models." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141517'/%3E%3Crect x='6' y='8' width='20' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3Crect x='6' y='14.25' width='14' height='3.5' rx='1.75' fill='%235eead4'/%3E%3Crect x='6' y='20.5' width='17' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="2" rx="1" fill="currentColor" /><rect x="2" y="7" width="8" height="2" rx="1" fill="#5eead4" /><rect x="2" y="11" width="10" height="2" rx="1" fill="currentColor" /></svg></span><span>TokenLedger</span></a>
+      <div class="header-meta">
+        <span class="sync-meta"><span class="sync-dot" aria-hidden="true"></span><span>Synced Dec 23, 2026</span></span>
+        <a class="nav-link" href="../compare/index.html">Comparisons</a>
+        <a class="btn btn-primary btn-sm" href="../index.html">Open Full Workbench</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="compare-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">TokenLedger</a><span>/</span>
+        <span>Model Pricing</span>
+      </nav>
+      <h1 class="hero-title">LLM Model API Pricing Directory</h1>
+      <p class="hero-subtitle">63 live model rate sheets across 10 providers with cache read/write fees, long-context tiers, and multi-turn agent estimates.</p>
+    </section>
+
+    <div class="surface">
+      <div class="surface-header" style="margin-bottom:16px;">
+        <div class="search-wrap" style="max-width:420px;">
+          <label class="sr-only" for="dir-search">Filter models</label>
+          <input class="input" type="search" id="dir-search" placeholder="Filter by model or provider…" />
+        </div>
+        <span class="section-desc" id="dir-count" data-unit="models">63 models</span>
+      </div>
+      <div class="compare-cards-grid" id="dir-grid">
+        <a class="compare-dir-card" href="./claude-haiku-5-5.html" data-search="claude haiku 5.5 claude-haiku-5-5 anthropic fast">
+          <strong>Claude Haiku 5.5</strong>
+          <span>Anthropic · 1M ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.10 in / $0.50 out · $135.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-haiku-4-5.html" data-search="claude haiku 4.5 claude-haiku-4-5 anthropic balanced">
+          <strong>Claude Haiku 4.5</strong>
+          <span>Anthropic · 200k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.00 in / $5.00 out · $1,350/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-sonnet-5-5.html" data-search="claude sonnet 5.5 claude-sonnet-5-5 anthropic balanced">
+          <strong>Claude Sonnet 5.5</strong>
+          <span>Anthropic · 1M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $10.00 out · $2,700/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-sonnet-5.html" data-search="claude sonnet 5 claude-sonnet-5 anthropic balanced">
+          <strong>Claude Sonnet 5</strong>
+          <span>Anthropic · 1M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $10.00 out · $2,700/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-sonnet-4-6.html" data-search="claude sonnet 4.6 claude-sonnet-4-6 anthropic frontier">
+          <strong>Claude Sonnet 4.6</strong>
+          <span>Anthropic · 1M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$3.00 in / $15.00 out · $4,050/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-opus-5-6.html" data-search="claude opus 5.6 claude-opus-5-6 anthropic frontier">
+          <strong>Claude Opus 5.6</strong>
+          <span>Anthropic · 1M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$4.00 in / $20.00 out · $5,400/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-opus-5.html" data-search="claude opus 5 claude-opus-5 anthropic frontier">
+          <strong>Claude Opus 5</strong>
+          <span>Anthropic · 1M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$5.00 in / $25.00 out · $6,750/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-opus-4-6.html" data-search="claude opus 4.6 claude-opus-4-6 anthropic frontier">
+          <strong>Claude Opus 4.6</strong>
+          <span>Anthropic · 1M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$5.00 in / $25.00 out · $6,750/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-fable-5-2.html" data-search="claude fable 5.2 claude-fable-5-2 anthropic frontier">
+          <strong>Claude Fable 5.2</strong>
+          <span>Anthropic · 1M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$8.00 in / $40.00 out · $10,800/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-coder.html" data-search="deepseek coder deepseek-coder deepseek fast">
+          <strong>DeepSeek Coder</strong>
+          <span>DeepSeek · 128k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.14 in / $0.28 out · $126.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-v3-2.html" data-search="deepseek v3.2 deepseek-v3.2 deepseek fast">
+          <strong>DeepSeek V3.2</strong>
+          <span>DeepSeek · 164k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.28 in / $0.40 out · $228.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-reasoner.html" data-search="deepseek reasoner deepseek-reasoner deepseek fast">
+          <strong>DeepSeek Reasoner</strong>
+          <span>DeepSeek · 131k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.28 in / $0.42 out · $231.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-chat.html" data-search="deepseek chat deepseek-chat deepseek fast">
+          <strong>DeepSeek Chat</strong>
+          <span>DeepSeek · 131k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.28 in / $0.42 out · $231.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-v4-flash.html" data-search="deepseek v4 flash deepseek-v4-flash deepseek fast">
+          <strong>DeepSeek V4 Flash</strong>
+          <span>DeepSeek · 1M ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.30 in / $1.20 out · $360.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-r1.html" data-search="deepseek r1 deepseek-r1 deepseek balanced">
+          <strong>DeepSeek R1</strong>
+          <span>DeepSeek · 66k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.55 in / $2.19 out · $658.50/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-v4-pro.html" data-search="deepseek v4 pro deepseek-v4-pro deepseek balanced">
+          <strong>DeepSeek V4 Pro</strong>
+          <span>DeepSeek · 1M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.32 in / $3.96 out · $1,386/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-3-1-flash-lite.html" data-search="gemini 3.1 flash lite gemini-3.1-flash-lite google gemini fast">
+          <strong>Gemini 3.1 Flash Lite</strong>
+          <span>Google Gemini · 1.0M ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.25 in / $1.50 out · $375.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-2-5-flash.html" data-search="gemini 2.5 flash gemini-2.5-flash google gemini balanced">
+          <strong>Gemini 2.5 Flash</strong>
+          <span>Google Gemini · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.30 in / $2.50 out · $555.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-3-8-flash.html" data-search="gemini 3.8 flash gemini-3.8-flash google gemini balanced">
+          <strong>Gemini 3.8 Flash</strong>
+          <span>Google Gemini · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.75 in / $3.75 out · $1,012/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-4-hydrogen.html" data-search="gemini 4 hydrogen gemini-4-hydrogen google gemini balanced">
+          <strong>Gemini 4 Hydrogen</strong>
+          <span>Google Gemini · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.50 in / $7.50 out · $2,025/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-3-5-flash.html" data-search="gemini 3.5 flash gemini-3.5-flash google gemini balanced">
+          <strong>Gemini 3.5 Flash</strong>
+          <span>Google Gemini · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.50 in / $9.00 out · $2,250/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-2-5-pro.html" data-search="gemini 2.5 pro gemini-2.5-pro google gemini balanced">
+          <strong>Gemini 2.5 Pro</strong>
+          <span>Google Gemini · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.25 in / $10.00 out · $2,250/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-3-1-pro-preview.html" data-search="gemini 3.1 pro gemini-3.1-pro-preview google gemini frontier">
+          <strong>Gemini 3.1 Pro</strong>
+          <span>Google Gemini · 1.0M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $12.00 out · $3,000/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-4-neon.html" data-search="gemini 4 neon gemini-4-neon google gemini frontier">
+          <strong>Gemini 4 Neon</strong>
+          <span>Google Gemini · 1.0M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$3.00 in / $15.00 out · $4,050/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-4-carbon.html" data-search="gemini 4 carbon gemini-4-carbon google gemini frontier">
+          <strong>Gemini 4 Carbon</strong>
+          <span>Google Gemini · 1.0M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$4.00 in / $20.00 out · $5,400/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gemini-4-argon.html" data-search="gemini 4 argon gemini-4-argon google gemini frontier">
+          <strong>Gemini 4 Argon</strong>
+          <span>Google Gemini · 1.0M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$4.00 in / $20.00 out · $5,400/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-oss-20b.html" data-search="gpt-oss 20b gpt-oss-20b groq fast">
+          <strong>GPT-OSS 20B</strong>
+          <span>Groq · 131k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.17 in / $0.36 out · $156.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-oss-120b.html" data-search="gpt-oss 120b gpt-oss-120b groq fast">
+          <strong>GPT-OSS 120B</strong>
+          <span>Groq · 131k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.33 in / $0.71 out · $304.50/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./qwen3-8-27b.html" data-search="qwen 3.8 27b qwen3.8-27b groq balanced">
+          <strong>Qwen 3.8 27B</strong>
+          <span>Groq · 131k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.80 in / $4.00 out · $1,080/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./mistral-5-nano.html" data-search="mistral 5 nano mistral-5-nano mistral fast">
+          <strong>Mistral 5 Nano</strong>
+          <span>Mistral · 1.0M ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.105 in / $0.30 out · $108.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./mistral-5-flash.html" data-search="mistral 5 flash mistral-5-flash mistral fast">
+          <strong>Mistral 5 Flash</strong>
+          <span>Mistral · 1.0M ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.21 in / $0.60 out · $216.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./codestral-latest.html" data-search="codestral codestral-latest mistral fast">
+          <strong>Codestral</strong>
+          <span>Mistral · 128k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.30 in / $0.90 out · $315.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./mistral-large-3.html" data-search="mistral large 3 mistral-large-3 mistral fast">
+          <strong>Mistral Large 3</strong>
+          <span>Mistral · 262k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.50 in / $1.50 out · $525.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./devstral-latest.html" data-search="devstral devstral-latest mistral balanced">
+          <strong>Devstral</strong>
+          <span>Mistral · 256k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.40 in / $2.00 out · $540.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./mistral-medium-3.html" data-search="mistral medium 3 mistral-medium-3 mistral balanced">
+          <strong>Mistral Medium 3</strong>
+          <span>Mistral · 262k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.50 in / $7.50 out · $2,025/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./mistral-medium-3-5.html" data-search="mistral medium 3.5 mistral-medium-3-5 mistral balanced">
+          <strong>Mistral Medium 3.5</strong>
+          <span>Mistral · 262k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.50 in / $7.50 out · $2,025/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./kimi-k2-7-code.html" data-search="kimi k2.7 code kimi-k2.7-code moonshot (kimi) balanced">
+          <strong>Kimi K2.7 Code</strong>
+          <span>Moonshot (Kimi) · 229k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.95 in / $4.00 out · $1,170/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./kimi-k3-1-pro.html" data-search="kimi k3.1 pro kimi-k3.1-pro moonshot (kimi) balanced">
+          <strong>Kimi K3.1 Pro</strong>
+          <span>Moonshot (Kimi) · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $10.00 out · $2,700/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./kimi-k3.html" data-search="kimi k3 kimi-k3 moonshot (kimi) frontier">
+          <strong>Kimi K3</strong>
+          <span>Moonshot (Kimi) · 1.0M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$3.00 in / $15.00 out · $4,050/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-nano.html" data-search="gpt-5 nano gpt-5-nano openai fast">
+          <strong>GPT-5 Nano</strong>
+          <span>OpenAI · 272k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.05 in / $0.40 out · $90.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-mini.html" data-search="gpt-5 mini gpt-5-mini openai balanced">
+          <strong>GPT-5 Mini</strong>
+          <span>OpenAI · 272k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.25 in / $2.00 out · $450.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./o4-mini.html" data-search="o4-mini o4-mini openai balanced">
+          <strong>o4-mini</strong>
+          <span>OpenAI · 200k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.10 in / $4.40 out · $1,320/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./o3-mini.html" data-search="o3-mini o3-mini openai balanced">
+          <strong>o3-mini</strong>
+          <span>OpenAI · 200k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.10 in / $4.40 out · $1,320/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-4-1.html" data-search="gpt-4.1 gpt-4.1 openai balanced">
+          <strong>GPT-4.1</strong>
+          <span>OpenAI · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $8.00 out · $2,400/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./o3.html" data-search="o3 o3 openai balanced">
+          <strong>o3</strong>
+          <span>OpenAI · 200k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $8.00 out · $2,400/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5.html" data-search="gpt-5 gpt-5 openai balanced">
+          <strong>GPT-5</strong>
+          <span>OpenAI · 272k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.25 in / $10.00 out · $2,250/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-4o.html" data-search="gpt-4o gpt-4o openai balanced">
+          <strong>GPT-4o</strong>
+          <span>OpenAI · 128k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.50 in / $10.00 out · $3,000/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-4.html" data-search="gpt-5.4 gpt-5.4 openai frontier">
+          <strong>GPT-5.4</strong>
+          <span>OpenAI · 1.1M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.50 in / $15.00 out · $3,750/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-6.html" data-search="gpt-5.6 gpt-5.6 openai frontier">
+          <strong>GPT-5.6</strong>
+          <span>OpenAI · 922k ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$5.00 in / $30.00 out · $7,500/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-5.html" data-search="gpt-5.5 gpt-5.5 openai frontier">
+          <strong>GPT-5.5</strong>
+          <span>OpenAI · 1.1M ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$5.00 in / $30.00 out · $7,500/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-6-3-astra.html" data-search="gpt-6.3 astra gpt-6.3-astra openai frontier">
+          <strong>GPT-6.3 Astra</strong>
+          <span>OpenAI · 922k ctx · Frontier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$8.00 in / $40.00 out · $10,800/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./qwen3-5-flash.html" data-search="qwen 3.5 flash qwen3.5-flash qwen (alibaba) fast">
+          <strong>Qwen 3.5 Flash</strong>
+          <span>Qwen (Alibaba) · 992k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.10 in / $0.40 out · $120.00/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./qwen3-8-flash.html" data-search="qwen 3.8 flash qwen3.8-flash qwen (alibaba) fast">
+          <strong>Qwen 3.8 Flash</strong>
+          <span>Qwen (Alibaba) · 992k ctx · Fast</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$0.15 in / $0.47 out · $160.50/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./qwen3-8-max.html" data-search="qwen 3.8 max qwen3.8-max qwen (alibaba) balanced">
+          <strong>Qwen 3.8 Max</strong>
+          <span>Qwen (Alibaba) · 992k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $6.00 out · $2,100/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./qwen3-7-max.html" data-search="qwen 3.7 max qwen3.7-max qwen (alibaba) balanced">
+          <strong>Qwen 3.7 Max</strong>
+          <span>Qwen (Alibaba) · 992k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.50 in / $7.50 out · $2,625/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./glm-5-3.html" data-search="glm 5.3 glm-5.3 z.ai (glm) balanced">
+          <strong>GLM 5.3</strong>
+          <span>Z.ai (GLM) · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.40 in / $4.40 out · $1,500/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./glm-5-2.html" data-search="glm 5.2 glm-5.2 z.ai (glm) balanced">
+          <strong>GLM 5.2</strong>
+          <span>Z.ai (GLM) · 1.0M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.40 in / $4.40 out · $1,500/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./glm-5-1.html" data-search="glm 5.1 glm-5.1 z.ai (glm) balanced">
+          <strong>GLM 5.1</strong>
+          <span>Z.ai (GLM) · 203k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.40 in / $4.40 out · $1,500/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./grok-4-3.html" data-search="grok 4.3 grok-4.3 xai balanced">
+          <strong>Grok 4.3</strong>
+          <span>xAI · 1M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.25 in / $2.50 out · $1,125/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./grok-4-20.html" data-search="grok 4.20 grok-4.20 xai balanced">
+          <strong>Grok 4.20</strong>
+          <span>xAI · 1M ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1.25 in / $2.50 out · $1,125/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./grok-4-7.html" data-search="grok 4.7 grok-4.7 xai balanced">
+          <strong>Grok 4.7</strong>
+          <span>xAI · 500k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $6.00 out · $2,100/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./grok-4-6.html" data-search="grok 4.6 grok-4.6 xai balanced">
+          <strong>Grok 4.6</strong>
+          <span>xAI · 500k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $6.00 out · $2,100/mo @ 10k/d</span>
+        </a>
+
+        <a class="compare-dir-card" href="./grok-4-5.html" data-search="grok 4.5 grok-4.5 xai balanced">
+          <strong>Grok 4.5</strong>
+          <span>xAI · 500k ctx · Balanced</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2.00 in / $6.00 out · $2,100/mo @ 10k/d</span>
+        </a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../index.html">TokenLedger Home</a>
+        <a href="../index.html#rag">RAG Estimator</a>
+        <a href="../index.html#optimizer">Token Optimizer</a>
+        <a href="../index.html#selfhost">GPU &amp; Plan Break-Even</a>
+      </div>
+      <div>Partner links may earn a referral commission at no extra cost to you. Pricing data is synced from BerriAI/litellm&#x27;s open model cost map and is provided for estimation only.</div>
+    </div>
+  </footer>
+  <script src="../compare-dir.js" defer></script>
+</body>
+</html>

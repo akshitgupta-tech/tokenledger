@@ -1,0 +1,8 @@
+# Keep paid digital product source and release zip out of the public repository
+product/
+dist/
+
+# Python / OS artifacts
+__pycache__/
+*.pyc
+.DS_Store

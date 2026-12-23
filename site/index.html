@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.ethicalads.io; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <title>TokenLedger — Live LLM API Cost, Caching, Multi-Turn, RAG &amp; Break-Even Workbench</title>
+  <meta name="description" content="Compare live LLM API pricing across OpenAI, Anthropic, Gemini, DeepSeek, xAI, Mistral, Groq, Qwen, Moonshot Kimi, and Z.ai GLM. Model prompt cache reads/writes, >200k long-context surcharges, multi-turn agent loops, hybrid routing, RAG chunking, JSON token compaction, GPU &amp; subscription break-even." />
+  <meta property="og:title" content="TokenLedger — Live LLM Cost, Multi-Turn &amp; RAG Workbench" />
+  <meta property="og:description" content="Free, browser-local calculator for LLM API costs, cache writes, long-context tiers, multi-turn agent loops, hybrid routing, RAG chunking, JSON token compaction, and GPU/subscription break-even." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141517'/%3E%3Crect x='6' y='8' width='20' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3Crect x='6' y='14.25' width='14' height='3.5' rx='1.75' fill='%235eead4'/%3E%3Crect x='6' y='20.5' width='17' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" id="brand-link">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="3" width="12" height="2" rx="1" fill="currentColor" />
+            <rect x="2" y="7" width="8" height="2" rx="1" fill="#5eead4" />
+            <rect x="2" y="11" width="10" height="2" rx="1" fill="currentColor" />
+          </svg>
+        </span>
+        <span>TokenLedger</span>
+      </a>
+
+      <div class="header-meta">
+        <span class="sync-meta" id="sync-status">
+          <span class="sync-dot" aria-hidden="true"></span>
+          <span>Syncing prices…</span>
+        </span>
+        <nav class="sub-link-row" aria-label="Secondary pages">
+          <a class="nav-link" href="./pricing/index.html" id="nav-pricing">Model Pricing</a>
+          <a class="nav-link" href="./compare/index.html" id="nav-comparisons">Comparisons</a>
+        </nav>
+        <div class="currency-switch" role="group" aria-label="Display currency">
+          <button type="button" class="currency-btn" data-currency="USD" aria-pressed="true" id="curr-usd">USD</button>
+          <button type="button" class="currency-btn" data-currency="INR" aria-pressed="false" id="curr-inr">INR</button>
+          <button type="button" class="currency-btn" data-currency="EUR" aria-pressed="false" id="curr-eur">EUR</button>
+          <button type="button" class="currency-btn" data-currency="GBP" aria-pressed="false" id="curr-gbp">GBP</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero-title">Model real LLM costs before you ship to production.</h1>
+      <p class="hero-subtitle">Live API pricing across 10 providers, cache read/write &amp; long-context surcharges, multi-turn agent loops, hybrid routing, visual RAG chunking, and GPU or subscription break-even.</p>
+    </section>
+
+    <div class="tabs-bar">
+      <nav class="tabs-list" role="tablist" aria-label="TokenLedger tools">
+        <button type="button" class="tab-btn" role="tab" id="tab-calculator" aria-controls="panel-calculator" aria-selected="true" data-tab="calculator">
+          API Cost &amp; Routing
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-rag" aria-controls="panel-rag" aria-selected="false" data-tab="rag">
+          RAG Chunk &amp; Embedding
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-optimizer" aria-controls="panel-optimizer" aria-selected="false" data-tab="optimizer">
+          Prompt &amp; JSON Optimizer
+        </button>
+        <button type="button" class="tab-btn" role="tab" id="tab-selfhost" aria-controls="panel-selfhost" aria-selected="false" data-tab="selfhost">
+          GPU &amp; Plan Break-Even
+        </button>
+      </nav>
+    </div>
+
+    <!-- TAB 1: API COST, CACHING, MULTI-TURN & ROUTING -->
+    <section id="panel-calculator" class="tab-panel active" role="tabpanel" aria-labelledby="tab-calculator">
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h2 class="section-title">Workload Profile</h2>
+            <p class="section-desc">Shared across model comparisons, hybrid routing, optimizer savings, GPU &amp; subscription break-even.</p>
+          </div>
+          <div class="preset-row" id="workload-presets" role="group" aria-label="Workload presets">
+            <button type="button" class="preset-btn" data-preset="side-project" id="preset-side">Side Project</button>
+            <button type="button" class="preset-btn active" data-preset="rag-app" id="preset-rag">RAG App</button>
+            <button type="button" class="preset-btn" data-preset="coding-agent" id="preset-coding">Coding Agent</button>
+            <button type="button" class="preset-btn" data-preset="support" id="preset-support">High-Volume Support</button>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="input-requests" id="input-requests-label">Daily Requests</label>
+            <input class="input mono" type="number" id="input-requests" min="1" max="10000000" step="100" value="5000" />
+          </div>
+          <div class="field">
+            <label for="input-in-tokens">Base Input Tokens</label>
+            <input class="input mono" type="number" id="input-in-tokens" min="1" max="2000000" step="100" value="3500" />
+          </div>
+          <div class="field">
+            <label for="input-out-tokens">Avg Output Tokens</label>
+            <input class="input mono" type="number" id="input-out-tokens" min="1" max="200000" step="50" value="600" />
+          </div>
+          <div class="field">
+            <label for="input-cache-rate">
+              <span>Prompt Cache Hit Rate</span>
+              <span class="field-value" id="cache-rate-label">40%</span>
+            </label>
+            <input class="range" type="range" id="input-cache-rate" min="0" max="95" step="5" value="40" />
+          </div>
+          <div class="field">
+            <label for="input-batch-toggle">Discounts &amp; Simulation</label>
+            <div style="display:flex; flex-direction:column; gap:6px;">
+              <label class="toggle-label" for="input-batch-toggle">
+                <input type="checkbox" id="input-batch-toggle" />
+                <span>Batch API (50% off)</span>
+              </label>
+              <label class="toggle-label" for="input-multiturn-toggle">
+                <input type="checkbox" id="input-multiturn-toggle" />
+                <span>Multi-Turn Agent Loop</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="multiturn-drawer" id="multiturn-drawer" hidden>
+          <div class="field">
+            <label for="input-turns">Turns / Session</label>
+            <input class="input mono" type="number" id="input-turns" min="2" max="50" value="8" />
+          </div>
+          <div class="field">
+            <label for="input-turn-growth">New User / Tool Tokens per Turn</label>
+            <input class="input mono" type="number" id="input-turn-growth" min="50" max="20000" step="50" value="450" />
+          </div>
+          <div class="multiturn-summary" id="multiturn-summary"></div>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h2 class="section-title">Head-to-Head Model Comparison</h2>
+            <p class="section-desc">Accounts for cache read discounts, cache write surcharges, and automatic &gt;200k/&gt;272k long-context pricing tiers.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn" id="btn-share-link">Copy Share Link</button>
+            <button type="button" class="btn" id="btn-export-md">Export Markdown</button>
+            <button type="button" class="btn" id="btn-export-csv">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="compare-selectors">
+          <div class="field">
+            <label for="select-model-a">Model A</label>
+            <select class="select" id="select-model-a"></select>
+          </div>
+          <button type="button" class="btn btn-icon" id="btn-swap-models" title="Swap Model A and Model B" aria-label="Swap Model A and Model B">⇄</button>
+          <div class="field">
+            <label for="select-model-b">Model B</label>
+            <select class="select" id="select-model-b"></select>
+          </div>
+        </div>
+
+        <div class="compare-grid" id="compare-cards">
+          <div class="model-stat-col" id="card-model-a"></div>
+          <div class="model-stat-col" id="card-model-b"></div>
+        </div>
+
+        <div class="savings-banner" id="savings-banner"></div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-header" style="margin-bottom:14px;">
+          <div>
+            <h2 class="section-title">Hybrid Model Routing Estimator</h2>
+            <p class="section-desc" id="route-desc">Route routine traffic to the cheaper model and escalate complex requests to the higher-cost model.</p>
+          </div>
+        </div>
+        <div class="routing-bar">
+          <div class="field">
+            <label for="input-route-pct">
+              <span id="route-slider-title">Traffic routed to lower-cost model</span>
+              <span class="field-value" id="route-pct-label">80%</span>
+            </label>
+            <input class="range" type="range" id="input-route-pct" min="0" max="95" step="5" value="80" />
+          </div>
+          <div class="routing-stats" id="routing-stats"></div>
+        </div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h2 class="section-title">Live Provider Pricing Matrix</h2>
+            <p class="section-desc" id="matrix-count">Loading models…</p>
+          </div>
+          <select class="select" id="filter-tier" style="width: auto; min-width: 155px;" aria-label="Filter by pricing tier">
+            <option value="all">All tiers</option>
+            <option value="fast">Fast (&le; $1.50 out)</option>
+            <option value="balanced">Balanced (&le; $10 out)</option>
+            <option value="frontier">Frontier (&gt; $10 out)</option>
+          </select>
+        </div>
+
+        <div class="matrix-toolbar">
+          <div class="matrix-toolbar-top">
+            <div class="search-wrap">
+              <label class="sr-only" for="search-models">Search models</label>
+              <input class="input" type="search" id="search-models" placeholder="Search model name or provider…" />
+            </div>
+            <div class="preset-row" id="provider-pills" role="group" aria-label="Filter by provider"></div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table" id="models-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" data-sort="display_name">Model</button></th>
+                <th>Tier</th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="input_per_m">Input / 1M</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="output_per_m">Output / 1M</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="cache_read_per_m">Cache R / W</button></th>
+                <th class="num"><button type="button" class="sort-btn" data-sort="context_window">Context</button></th>
+                <th class="num"><button type="button" class="sort-btn active" data-sort="monthly">Monthly Est. ↑</button></th>
+                <th>Compare</th>
+              </tr>
+            </thead>
+            <tbody id="models-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="partner-strip" id="partner-gateway"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: RAG CHUNK & EMBEDDING -->
+    <section id="panel-rag" class="tab-panel" role="tabpanel" aria-labelledby="tab-rag">
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h2 class="section-title">RAG Chunk &amp; Embedding Cost Estimator</h2>
+            <p class="section-desc">Preview real chunk boundaries and overlap overhead, then project corpus indexing cost and vector RAM.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm" id="btn-rag-sample">Load Sample Doc</button>
+            <button type="button" class="btn btn-sm" id="btn-rag-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-bottom: 16px;">
+          <label for="rag-text">Sample Document</label>
+          <textarea class="textarea" id="rag-text" rows="7"></textarea>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="rag-strategy">Splitter Strategy</label>
+            <select class="select" id="rag-strategy">
+              <option value="recursive">Recursive (Paragraph → Line → Word)</option>
+              <option value="markdown">Paragraph / Markdown Headings</option>
+              <option value="sentence">Sentence Boundaries</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rag-chunk-size">
+              <span>Chunk Size (tokens)</span>
+              <span class="field-value" id="rag-chunk-size-val">110</span>
+            </label>
+            <input class="range" type="range" id="rag-chunk-size" min="40" max="512" step="10" value="110" />
+          </div>
+          <div class="field">
+            <label for="rag-overlap">
+              <span>Chunk Overlap (tokens)</span>
+              <span class="field-value" id="rag-overlap-val">20</span>
+            </label>
+            <input class="range" type="range" id="rag-overlap" min="0" max="128" step="5" value="20" />
+          </div>
+          <div class="field">
+            <label for="rag-embed-model">Embedding Model</label>
+            <select class="select" id="rag-embed-model"></select>
+          </div>
+          <div class="field">
+            <label for="rag-corpus-docs">Total Corpus Docs</label>
+            <input class="input mono" type="number" id="rag-corpus-docs" min="1" max="50000000" step="100" value="10000" />
+          </div>
+          <div class="field">
+            <label for="rag-topk">Top-K Chunks / Query</label>
+            <input class="input mono" type="number" id="rag-topk" min="1" max="50" value="6" />
+          </div>
+          <div class="field">
+            <label for="rag-queries">Daily RAG Queries</label>
+            <input class="input mono" type="number" id="rag-queries" min="1" max="10000000" step="100" value="5000" />
+          </div>
+          <div class="field">
+            <label for="rag-quant">Vector Precision</label>
+            <select class="select" id="rag-quant">
+              <option value="float32">float32 (4 bytes/dim)</option>
+              <option value="int8">int8 quantized (1 byte/dim)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="rag-metrics"></div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <h3 class="section-title" style="font-size:15px;">Visual Chunk Inspector</h3>
+            <span class="section-desc" style="margin:0;">Highlighted segments denote overlap repeated from the preceding chunk.</span>
+          </div>
+          <div class="chunks-list" id="rag-chunks-preview"></div>
+        </div>
+
+        <div class="partner-strip" id="partner-rag"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROMPT & JSON OPTIMIZER -->
+    <section id="panel-optimizer" class="tab-panel" role="tabpanel" aria-labelledby="tab-optimizer">
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h2 class="section-title">Prompt &amp; JSON Token Optimizer</h2>
+            <p class="section-desc">Minify JSON payloads, turn uniform object arrays into compact TSV tables, and trim prompt bloat before sending to an LLM.</p>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn btn-sm" id="btn-opt-json">Sample JSON Array</button>
+            <button type="button" class="btn btn-sm" id="btn-opt-prompt">Sample System Prompt</button>
+            <button type="button" class="btn btn-sm" id="btn-opt-clear">Clear</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-opt-to-calc">Use Optimized Tokens in Calculator</button>
+          </div>
+        </div>
+
+        <div class="toggles-row">
+          <label class="toggle-label" for="opt-minify-json">
+            <input type="checkbox" id="opt-minify-json" checked />
+            <span>Minify JSON</span>
+          </label>
+          <label class="toggle-label" for="opt-json-tsv">
+            <input type="checkbox" id="opt-json-tsv" checked />
+            <span>Uniform JSON Array → TSV Table</span>
+          </label>
+          <label class="toggle-label" for="opt-trim-ws">
+            <input type="checkbox" id="opt-trim-ws" checked />
+            <span>Trim Whitespace &amp; Markdown Bloat</span>
+          </label>
+          <label class="toggle-label" for="opt-dedup-lines">
+            <input type="checkbox" id="opt-dedup-lines" checked />
+            <span>Deduplicate Blank Lines</span>
+          </label>
+        </div>
+
+        <div class="metrics-strip" id="opt-metrics"></div>
+
+        <div class="split-grid">
+          <div class="field">
+            <label for="opt-input">
+              <span>Original Input</span>
+              <span class="field-value" id="opt-in-count">0 tokens</span>
+            </label>
+            <textarea class="textarea" id="opt-input" rows="13"></textarea>
+          </div>
+          <div class="field">
+            <label for="opt-output">
+              <span>Optimized Output</span>
+              <span class="btn-group">
+                <span class="field-value" id="opt-out-count">0 tokens</span>
+                <button type="button" class="btn btn-sm" id="btn-opt-copy">Copy Output</button>
+              </span>
+            </label>
+            <textarea class="textarea" id="opt-output" rows="13" readonly></textarea>
+          </div>
+        </div>
+
+        <p class="privacy-note">100% browser-local heuristic token estimate (BPE-style character, punctuation &amp; repeated whitespace counting). Your prompts and JSON payloads never leave your browser. Annual savings reflect your active Model A and daily volume from Tab 1.</p>
+      </div>
+    </section>
+
+    <!-- TAB 4: GPU & SUBSCRIPTION BREAK-EVEN -->
+    <section id="panel-selfhost" class="tab-panel" role="tabpanel" aria-labelledby="tab-selfhost">
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h2 class="section-title">API vs. Self-Hosted GPU Break-Even</h2>
+            <p class="section-desc">Compare metered API spend (Model A &amp; current workload) against renting dedicated or autoscaled GPU capacity.</p>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="sh-model">API Model Baseline</label>
+            <select class="select" id="sh-model"></select>
+          </div>
+          <div class="field">
+            <label for="sh-gpu">GPU Profile</label>
+            <select class="select" id="sh-gpu"></select>
+          </div>
+          <div class="field">
+            <label for="sh-gpu-count">GPU Count</label>
+            <input class="input mono" type="number" id="sh-gpu-count" min="1" max="16" value="1" />
+          </div>
+          <div class="field">
+            <label for="sh-hours">
+              <span>Active Hours / Day</span>
+              <span class="field-value" id="sh-hours-val">24h</span>
+            </label>
+            <input class="range" type="range" id="sh-hours" min="1" max="24" step="1" value="24" />
+          </div>
+          <div class="field">
+            <label for="sh-hourly-rate">Hourly Rate (USD / GPU)</label>
+            <input class="input mono" type="number" id="sh-hourly-rate" min="0.05" max="25" step="0.05" value="0.89" />
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="sh-metrics"></div>
+        <div class="savings-banner" id="sh-verdict"></div>
+
+        <div class="chart-wrap">
+          <div class="chart-legend">
+            <div class="legend-items">
+              <span><span class="legend-dot" style="background:#0f766e;"></span>API Monthly Cost</span>
+              <span><span class="legend-dot" style="background:#b45309;"></span>Self-Hosted GPU Monthly Cost</span>
+              <span><span class="legend-dot" style="background:#141517;"></span>Your Current Volume</span>
+            </div>
+            <span class="mono" style="font-size:12px; color:var(--muted);" id="sh-chart-meta"></span>
+          </div>
+          <div id="sh-chart-container"></div>
+        </div>
+
+        <div class="partner-strip" id="partner-selfhost"></div>
+      </div>
+
+      <div class="surface">
+        <div class="surface-header">
+          <div>
+            <h2 class="section-title">Flat Subscription vs. Pay-As-You-Go API Break-Even</h2>
+            <p class="section-desc">Check whether a flat consumer or coding-agent plan beats paying per token for your current workload.</p>
+          </div>
+        </div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="sub-model">API Model Baseline</label>
+            <select class="select" id="sub-model"></select>
+          </div>
+          <div class="field">
+            <label for="sub-plan">Flat Subscription Plan</label>
+            <select class="select" id="sub-plan"></select>
+          </div>
+          <div class="field">
+            <label for="sub-monthly-usd">Plan Price (USD / month)</label>
+            <input class="input mono" type="number" id="sub-monthly-usd" min="1" max="5000" step="1" value="20" />
+          </div>
+        </div>
+
+        <div class="metrics-strip" id="sub-metrics"></div>
+        <div class="savings-banner" id="sub-verdict"></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" id="ad-slot"></div>
+
+    <!-- DIGITAL PRODUCT STRIP -->
+    <section class="product-strip" id="product-strip" aria-labelledby="product-title">
+      <div>
+        <div class="product-kicker" id="product-kicker">Python Toolkit · Zero Dependencies</div>
+        <h2 class="product-title" id="product-title">LLM Cost-Guardrail &amp; RAG Python Kit</h2>
+        <p class="product-desc" id="product-desc">Drop-in stdlib-only Python modules to enforce LLM budgets, chunk RAG documents cleanly, and compress JSON prompt payloads.</p>
+        <ul class="product-list" id="product-features"></ul>
+      </div>
+      <div class="product-action">
+        <div class="product-price" id="product-price">$19</div>
+        <div class="product-billing" id="product-billing">One-time download · MIT-friendly commercial use</div>
+        <a class="btn btn-primary" href="#kit-preview" id="product-cta">Preview Python Kit</a>
+        <button type="button" class="btn btn-sm" id="btn-open-kit-modal">Inspect Modules</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal" id="kit-modal" aria-labelledby="kit-modal-title">
+    <div class="modal-inner">
+      <div class="modal-head">
+        <div>
+          <div class="product-kicker" style="margin-bottom:4px;">Digital Product Bundle</div>
+          <h2 class="section-title" id="kit-modal-title" style="font-size:20px;">LLM Cost-Guardrail &amp; RAG Python Kit</h2>
+        </div>
+        <button type="button" class="btn btn-sm" id="btn-close-kit-modal" aria-label="Close modal">Close</button>
+      </div>
+      <p class="section-desc" id="kit-modal-desc" style="font-size:14px;"></p>
+      <ul class="modal-list" id="kit-modal-features"></ul>
+      <div class="savings-banner" style="font-size:13px;" id="kit-modal-status">
+        <span>Checkout link coming soon. All core workbench calculators, RAG chunker, optimizer, and pricing pages on this site remain free.</span>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn" id="btn-close-kit-modal-2">Close</button>
+        <a class="btn btn-primary" href="./pricing/index.html" id="kit-modal-primary">Browse Model Pricing</a>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="./pricing/index.html">Model Pricing Index</a>
+        <a href="./compare/index.html">Model Comparison Directory</a>
+        <a href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json" target="_blank" rel="noopener noreferrer">LiteLLM Pricing Source</a>
+        <a href="./sitemap.xml">Sitemap</a>
+      </div>
+      <div id="footer-disclosure">Pricing data is synced from BerriAI/litellm's open model cost map and provided for estimation only. All calculations run locally in your browser.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>

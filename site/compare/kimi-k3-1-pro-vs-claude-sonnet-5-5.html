@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.ethicalads.io; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <title>Kimi K3.1 Pro vs Claude Sonnet 5.5 API Pricing &amp; Cost Comparison — TokenLedger</title>
+  <meta name="description" content="Compare live API pricing for Kimi K3.1 Pro ($2.00/$10.00 per 1M tokens) vs Claude Sonnet 5.5 ($2.00/$10.00 per 1M tokens). Includes cache reads/writes, context limits, and monthly spend estimates." />
+  <link rel="canonical" href="https://akshitgupta-tech.github.io/tokenledger/compare/kimi-k3-1-pro-vs-claude-sonnet-5-5.html" />
+  <meta property="og:title" content="Kimi K3.1 Pro vs Claude Sonnet 5.5 API Pricing &amp; Cost Comparison — TokenLedger" />
+  <meta property="og:description" content="Compare live API pricing for Kimi K3.1 Pro ($2.00/$10.00 per 1M tokens) vs Claude Sonnet 5.5 ($2.00/$10.00 per 1M tokens). Includes cache reads/writes, context limits, and monthly spend estimates." />
+  <meta property="og:type" content="article" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141517'/%3E%3Crect x='6' y='8' width='20' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3Crect x='6' y='14.25' width='14' height='3.5' rx='1.75' fill='%235eead4'/%3E%3Crect x='6' y='20.5' width='17' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which is cheaper: Kimi K3.1 Pro or Claude Sonnet 5.5?", "acceptedAnswer": {"@type": "Answer", "text": "For 10,000 requests/day (2,000 input and 500 output tokens each, no caching), Kimi K3.1 Pro and Claude Sonnet 5.5 tie at $2,700/month."}}, {"@type": "Question", "name": "How do Kimi K3.1 Pro and Claude Sonnet 5.5 compare on context window?", "acceptedAnswer": {"@type": "Answer", "text": "Kimi K3.1 Pro supports up to 1.0M input tokens (max output 1.0M), while Claude Sonnet 5.5 supports up to 1M input tokens (max output 128k)."}}, {"@type": "Question", "name": "Does prompt caching change the cost gap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Kimi K3.1 Pro lists cache reads at $0.20/1M tokens (write: $2.00) and Claude Sonnet 5.5 lists $0.10/1M tokens (write: $2.50)."}}]}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="2" rx="1" fill="currentColor" /><rect x="2" y="7" width="8" height="2" rx="1" fill="#5eead4" /><rect x="2" y="11" width="10" height="2" rx="1" fill="currentColor" /></svg></span><span>TokenLedger</span></a>
+      <div class="header-meta">
+        <span class="sync-meta"><span class="sync-dot" aria-hidden="true"></span><span>Synced Dec 23, 2026</span></span>
+        <a class="nav-link" href="../pricing/index.html">Model Pricing</a>
+        <a class="nav-link" href="./index.html">All Comparisons</a>
+        <a class="btn btn-primary btn-sm" href="../index.html?m1=kimi-k3-1-pro&amp;m2=claude-sonnet-5-5#calculator">Interactive Calculator</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="compare-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">TokenLedger</a><span>/</span>
+        <a href="./index.html">Comparisons</a><span>/</span>
+        <span>Kimi K3.1 Pro vs Claude Sonnet 5.5</span>
+      </nav>
+      <h1 class="hero-title">Kimi K3.1 Pro vs Claude Sonnet 5.5: API Pricing &amp; Cost Comparison</h1>
+      <p class="hero-subtitle">Moonshot Kimi long-context vs Claude Sonnet. Data refreshed automatically from BerriAI/litellm's open cost map.</p>
+    </section>
+
+    <div class="surface">
+      <div class="savings-banner" style="margin-bottom:18px;">
+        <span>At 10k req/day (2k in / 500 out), <strong>Kimi K3.1 Pro</strong> and <strong>Claude Sonnet 5.5</strong> tie at <strong>$2,700/mo</strong>.</span>
+        <a class="btn btn-primary btn-sm" href="../index.html?m1=kimi-k3-1-pro&amp;m2=claude-sonnet-5-5#calculator">Open in Interactive Calculator</a>
+      </div>
+
+      <h2 class="section-title" style="margin-bottom:12px;">Unit Pricing &amp; Context Limits</h2>
+      <div class="table-scroll">
+        <table class="data-table" style="min-width:560px;">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th class="num"><a href="../pricing/kimi-k3-1-pro.html" style="color:inherit;">Kimi K3.1 Pro</a> (Moonshot (Kimi))</th>
+              <th class="num"><a href="../pricing/claude-sonnet-5-5.html" style="color:inherit;">Claude Sonnet 5.5</a> (Anthropic)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Input tokens / 1M</td><td class="num"><strong>$2.00</strong></td><td class="num"><strong>$2.00</strong></td></tr>
+            <tr><td>Output tokens / 1M</td><td class="num"><strong>$10.00</strong></td><td class="num"><strong>$10.00</strong></td></tr>
+            <tr><td>Cached input read / 1M</td><td class="num">$0.20</td><td class="num">$0.10</td></tr>
+            <tr><td>Cache write / 1M</td><td class="num">$2.00</td><td class="num">$2.50</td></tr>
+            <tr><td>Long-context surcharge</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr><td>Max context window</td><td class="num">1.0M tokens</td><td class="num">1M tokens</td></tr>
+            <tr><td>Max output tokens</td><td class="num">1.0M tokens</td><td class="num">128k tokens</td></tr>
+            <tr><td>Pricing tier</td><td class="num"><span class="tag tag-balanced">balanced</span></td><td class="num"><span class="tag tag-balanced">balanced</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="surface">
+      <h2 class="section-title" style="margin-bottom:4px;">Monthly Spend Scenarios</h2>
+      <p class="section-desc" style="margin-bottom:14px;">Standardized at 2,000 input tokens and 500 output tokens per request (30 days/month, USD).</p>
+      <div class="table-scroll">
+        <table class="data-table" style="min-width:580px;">
+          <thead>
+            <tr>
+              <th>Workload Scenario</th>
+              <th class="num">Kimi K3.1 Pro</th>
+              <th class="num">Claude Sonnet 5.5</th>
+              <th class="num">Lower Cost</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Startup (1,000 req/day · no cache)</td>
+              <td class="num">$270.00</td>
+              <td class="num">$270.00</td>
+              <td class="num"><strong>Tie</strong> ($0)</td>
+            </tr>
+            <tr>
+              <td>Growth (10,000 req/day · no cache)</td>
+              <td class="num">$2,700</td>
+              <td class="num">$2,700</td>
+              <td class="num"><strong>Tie</strong> ($0)</td>
+            </tr>
+            <tr>
+              <td>Growth + 50% Prompt Cache</td>
+              <td class="num">$2,214</td>
+              <td class="num">$2,202</td>
+              <td class="num"><strong>Claude Sonnet 5.5</strong> (−$12.00)</td>
+            </tr>
+            <tr>
+              <td>Scale (100,000 req/day · 50% cache)</td>
+              <td class="num">$22,140</td>
+              <td class="num">$22,020</td>
+              <td class="num"><strong>Claude Sonnet 5.5</strong> (−$120.00)</td>
+            </tr></tbody>
+        </table>
+      </div>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="../index.html?m1=kimi-k3-1-pro&amp;m2=claude-sonnet-5-5#calculator">Customize Multi-Turn &amp; Routing</a>
+        <a class="btn" href="../index.html#selfhost">GPU &amp; Plan Break-Even</a>
+      </div>
+    </div>
+
+    <div class="surface">
+      <h2 class="section-title" style="margin-bottom:12px;">Frequently Asked Questions</h2>
+      <div class="faq-list"><div class="faq-item"><h3>Which is cheaper: Kimi K3.1 Pro or Claude Sonnet 5.5?</h3><p>For 10,000 requests/day (2,000 input and 500 output tokens each, no caching), Kimi K3.1 Pro and Claude Sonnet 5.5 tie at $2,700/month.</p></div>
+<div class="faq-item"><h3>How do Kimi K3.1 Pro and Claude Sonnet 5.5 compare on context window?</h3><p>Kimi K3.1 Pro supports up to 1.0M input tokens (max output 1.0M), while Claude Sonnet 5.5 supports up to 1M input tokens (max output 128k).</p></div>
+<div class="faq-item"><h3>Does prompt caching change the cost gap?</h3><p>Yes. Kimi K3.1 Pro lists cache reads at $0.20/1M tokens (write: $2.00) and Claude Sonnet 5.5 lists $0.10/1M tokens (write: $2.50).</p></div></div>
+    </div>
+
+    <div class="surface">
+      <h2 class="section-title" style="margin-bottom:12px;">More Model Comparisons</h2>
+      <div class="compare-cards-grid"><a class="compare-dir-card" href="./gpt-5-4-vs-claude-sonnet-5-5.html"><strong>GPT-5.4 vs Claude Sonnet 5.5</strong><span>View live cost breakdown →</span></a>
+<a class="compare-dir-card" href="./gpt-5-vs-gemini-4-neon.html"><strong>GPT-5 vs Gemini 4 Neon</strong><span>View live cost breakdown →</span></a>
+<a class="compare-dir-card" href="./claude-sonnet-5-5-vs-gemini-4-neon.html"><strong>Claude Sonnet 5.5 vs Gemini 4 Neon</strong><span>View live cost breakdown →</span></a>
+<a class="compare-dir-card" href="./claude-opus-5-6-vs-gpt-6-3-astra.html"><strong>Claude Opus 5.6 vs GPT-6.3 Astra</strong><span>View live cost breakdown →</span></a>
+<a class="compare-dir-card" href="./claude-opus-5-6-vs-gemini-4-carbon.html"><strong>Claude Opus 5.6 vs Gemini 4 Carbon</strong><span>View live cost breakdown →</span></a>
+<a class="compare-dir-card" href="./gpt-5-mini-vs-gemini-3-8-flash.html"><strong>GPT-5 Mini vs Gemini 3.8 Flash</strong><span>View live cost breakdown →</span></a></div>
+    </div>
+
+    <section class="product-strip">
+      <div>
+        <div class="product-kicker">Python Toolkit · Zero Dependencies</div>
+        <h2 class="product-title">LLM Cost-Guardrail &amp; RAG Python Kit</h2>
+        <p class="product-desc">Zero-dependency Python 3.10+ toolkit for atomic LLM spend caps, cache-write &amp; long-context math, multi-turn session simulation, RAG chunking, and lossless JSON token compaction.</p>
+      </div>
+      <div class="product-action">
+        <div class="product-price">$19</div>
+        <div class="product-billing">One-time download · MIT-friendly commercial use</div>
+        <a class="btn btn-primary" href="../index.html#product-strip">Inspect Python Kit ($19)</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../index.html">TokenLedger Home</a>
+        <a href="../pricing/index.html">Model Pricing Index</a>
+        <a href="./index.html">Comparison Directory</a>
+        <a href="https://github.com/BerriAI/litellm/blob/main/model_prices_and_context_window.json" target="_blank" rel="noopener noreferrer">LiteLLM Pricing Source</a>
+      </div>
+      <div>Partner links may earn a referral commission at no extra cost to you. Pricing data is synced from BerriAI/litellm&#x27;s open model cost map and is provided for estimation only.</div>
+    </div>
+  </footer>
+</body>
+</html>

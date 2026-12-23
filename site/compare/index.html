@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://media.ethicalads.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://media.ethicalads.io; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <title>LLM API Model Comparisons Directory — TokenLedger</title>
+  <meta name="description" content="Side-by-side API pricing, prompt caching, context window, and monthly cost breakdowns across 10 LLM providers." />
+  <link rel="canonical" href="https://akshitgupta-tech.github.io/tokenledger/compare/index.html" />
+  <meta property="og:title" content="LLM API Model Comparisons Directory — TokenLedger" />
+  <meta property="og:description" content="Side-by-side API pricing, prompt caching, context window, and monthly cost breakdowns across 10 LLM providers." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23141517'/%3E%3Crect x='6' y='8' width='20' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3Crect x='6' y='14.25' width='14' height='3.5' rx='1.75' fill='%235eead4'/%3E%3Crect x='6' y='20.5' width='17' height='3.5' rx='1.75' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="2" rx="1" fill="currentColor" /><rect x="2" y="7" width="8" height="2" rx="1" fill="#5eead4" /><rect x="2" y="11" width="10" height="2" rx="1" fill="currentColor" /></svg></span><span>TokenLedger</span></a>
+      <div class="header-meta">
+        <span class="sync-meta"><span class="sync-dot" aria-hidden="true"></span><span>Synced Dec 23, 2026</span></span>
+        <a class="nav-link" href="../pricing/index.html">Model Pricing</a>
+        <a class="btn btn-primary btn-sm" href="../index.html">Open Full Workbench</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="compare-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="../index.html">TokenLedger</a><span>/</span>
+        <span>Model Comparisons</span>
+      </nav>
+      <h1 class="hero-title">LLM API Model Comparisons</h1>
+      <p class="hero-subtitle">20 auto-updated head-to-head pricing guides covering cache reads/writes, context limits, and workload tables.</p>
+    </section>
+
+    <div class="surface">
+      <div class="surface-header" style="margin-bottom:16px;">
+        <div class="search-wrap" style="max-width:420px;">
+          <label class="sr-only" for="dir-search">Filter matchups</label>
+          <input class="input" type="search" id="dir-search" placeholder="Filter by model or provider…" />
+        </div>
+        <span class="section-desc" id="dir-count" data-unit="matchups">20 matchups</span>
+      </div>
+      <div class="compare-cards-grid" id="dir-grid">
+        <a class="compare-dir-card" href="./gpt-5-4-vs-claude-sonnet-5-5.html" data-search="gpt-5.4 claude sonnet 5.5 flagship coding &amp; agentic api showdown openai anthropic">
+          <strong>GPT-5.4 vs Claude Sonnet 5.5</strong>
+          <span>Flagship coding &amp; agentic API showdown</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$3,750 vs $2,700/mo @ 10k/d · Claude Sonnet 5.5 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-vs-gemini-4-neon.html" data-search="gpt-5 gemini 4 neon general-purpose flagship vs 1m-context gemini openai google gemini">
+          <strong>GPT-5 vs Gemini 4 Neon</strong>
+          <span>General-purpose flagship vs 1M-context Gemini</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2,250 vs $4,050/mo @ 10k/d · GPT-5 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-sonnet-5-5-vs-gemini-4-neon.html" data-search="claude sonnet 5.5 gemini 4 neon long-context coding and analysis workloads anthropic google gemini">
+          <strong>Claude Sonnet 5.5 vs Gemini 4 Neon</strong>
+          <span>Long-context coding and analysis workloads</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2,700 vs $4,050/mo @ 10k/d · Claude Sonnet 5.5 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-opus-5-6-vs-gpt-6-3-astra.html" data-search="claude opus 5.6 gpt-6.3 astra top-tier frontier reasoning &amp; complex synthesis anthropic openai">
+          <strong>Claude Opus 5.6 vs GPT-6.3 Astra</strong>
+          <span>Top-tier frontier reasoning &amp; complex synthesis</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$5,400 vs $10,800/mo @ 10k/d · Claude Opus 5.6 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-opus-5-6-vs-gemini-4-carbon.html" data-search="claude opus 5.6 gemini 4 carbon frontier model cost comparison with caching anthropic google gemini">
+          <strong>Claude Opus 5.6 vs Gemini 4 Carbon</strong>
+          <span>Frontier model cost comparison with caching</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$5,400 vs $5,400/mo @ 10k/d · Tie</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-mini-vs-gemini-3-8-flash.html" data-search="gpt-5 mini gemini 3.8 flash high-volume balanced production apis openai google gemini">
+          <strong>GPT-5 Mini vs Gemini 3.8 Flash</strong>
+          <span>High-volume balanced production APIs</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$450.00 vs $1,012/mo @ 10k/d · GPT-5 Mini lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./gpt-5-nano-vs-gemini-3-1-flash-lite.html" data-search="gpt-5 nano gemini 3.1 flash lite ultra-low-cost classification and extraction openai google gemini">
+          <strong>GPT-5 Nano vs Gemini 3.1 Flash Lite</strong>
+          <span>Ultra-low-cost classification and extraction</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$90.00 vs $375.00/mo @ 10k/d · GPT-5 Nano lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-v4-flash-vs-gpt-5-mini.html" data-search="deepseek v4 flash gpt-5 mini budget open-weight api vs openai balanced tier deepseek openai">
+          <strong>DeepSeek V4 Flash vs GPT-5 Mini</strong>
+          <span>Budget open-weight API vs OpenAI balanced tier</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$360.00 vs $450.00/mo @ 10k/d · DeepSeek V4 Flash lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-v4-pro-vs-claude-sonnet-5-5.html" data-search="deepseek v4 pro claude sonnet 5.5 deepseek flagship economics vs claude sonnet deepseek anthropic">
+          <strong>DeepSeek V4 Pro vs Claude Sonnet 5.5</strong>
+          <span>DeepSeek flagship economics vs Claude Sonnet</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1,386 vs $2,700/mo @ 10k/d · DeepSeek V4 Pro lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./deepseek-v4-pro-vs-o4-mini.html" data-search="deepseek v4 pro o4-mini reasoning-heavy throughput cost analysis deepseek openai">
+          <strong>DeepSeek V4 Pro vs o4-mini</strong>
+          <span>Reasoning-heavy throughput cost analysis</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1,386 vs $1,320/mo @ 10k/d · o4-mini lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./claude-haiku-5-5-vs-gpt-5-nano.html" data-search="claude haiku 5.5 gpt-5 nano fastest low-latency tiers for tool calling anthropic openai">
+          <strong>Claude Haiku 5.5 vs GPT-5 Nano</strong>
+          <span>Fastest low-latency tiers for tool calling</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$135.00 vs $90.00/mo @ 10k/d · GPT-5 Nano lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./grok-4-7-vs-gpt-5-4.html" data-search="grok 4.7 gpt-5.4 xai grok pricing vs openai flagship line xai openai">
+          <strong>Grok 4.7 vs GPT-5.4</strong>
+          <span>xAI Grok pricing vs OpenAI flagship line</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2,100 vs $3,750/mo @ 10k/d · Grok 4.7 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./grok-4-3-vs-gemini-4-hydrogen.html" data-search="grok 4.3 gemini 4 hydrogen 1m-context mid-tier api efficiency xai google gemini">
+          <strong>Grok 4.3 vs Gemini 4 Hydrogen</strong>
+          <span>1M-context mid-tier API efficiency</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1,125 vs $2,025/mo @ 10k/d · Grok 4.3 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./mistral-large-3-vs-deepseek-v4-pro.html" data-search="mistral large 3 deepseek v4 pro european enterprise api vs deepseek pricing mistral deepseek">
+          <strong>Mistral Large 3 vs DeepSeek V4 Pro</strong>
+          <span>European enterprise API vs DeepSeek pricing</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$525.00 vs $1,386/mo @ 10k/d · Mistral Large 3 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./mistral-5-flash-vs-claude-haiku-5-5.html" data-search="mistral 5 flash claude haiku 5.5 fast coding autocomplete &amp; batch triage mistral anthropic">
+          <strong>Mistral 5 Flash vs Claude Haiku 5.5</strong>
+          <span>Fast coding autocomplete &amp; batch triage</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$216.00 vs $135.00/mo @ 10k/d · Claude Haiku 5.5 lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./devstral-latest-vs-gpt-oss-120b.html" data-search="devstral gpt-oss 120b coding specialist vs groq lpu inference mistral groq">
+          <strong>Devstral vs GPT-OSS 120B</strong>
+          <span>Coding specialist vs Groq LPU inference</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$540.00 vs $304.50/mo @ 10k/d · GPT-OSS 120B lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./qwen3-8-max-vs-gpt-5-4.html" data-search="qwen 3.8 max gpt-5.4 alibaba qwen flagship vs openai frontier api qwen (alibaba) openai">
+          <strong>Qwen 3.8 Max vs GPT-5.4</strong>
+          <span>Alibaba Qwen flagship vs OpenAI frontier API</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2,100 vs $3,750/mo @ 10k/d · Qwen 3.8 Max lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./kimi-k3-1-pro-vs-claude-sonnet-5-5.html" data-search="kimi k3.1 pro claude sonnet 5.5 moonshot kimi long-context vs claude sonnet moonshot (kimi) anthropic">
+          <strong>Kimi K3.1 Pro vs Claude Sonnet 5.5</strong>
+          <span>Moonshot Kimi long-context vs Claude Sonnet</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$2,700 vs $2,700/mo @ 10k/d · Tie</span>
+        </a>
+
+        <a class="compare-dir-card" href="./glm-5-3-vs-deepseek-v4-pro.html" data-search="glm 5.3 deepseek v4 pro z.ai glm-5 series vs deepseek v4 z.ai (glm) deepseek">
+          <strong>GLM 5.3 vs DeepSeek V4 Pro</strong>
+          <span>Z.ai GLM-5 series vs DeepSeek V4</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$1,500 vs $1,386/mo @ 10k/d · DeepSeek V4 Pro lower</span>
+        </a>
+
+        <a class="compare-dir-card" href="./qwen3-8-flash-vs-gemini-3-8-flash.html" data-search="qwen 3.8 flash gemini 3.8 flash fast 1m-context budget inference comparison qwen (alibaba) google gemini">
+          <strong>Qwen 3.8 Flash vs Gemini 3.8 Flash</strong>
+          <span>Fast 1M-context budget inference comparison</span>
+          <span class="mono" style="color:var(--accent); font-weight:600; margin-top:4px;">$160.50 vs $1,012/mo @ 10k/d · Qwen 3.8 Flash lower</span>
+        </a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-links">
+        <a href="../index.html">TokenLedger Home</a>
+        <a href="../index.html#rag">RAG Estimator</a>
+        <a href="../index.html#optimizer">Token Optimizer</a>
+        <a href="../index.html#selfhost">GPU &amp; Plan Break-Even</a>
+      </div>
+      <div>Partner links may earn a referral commission at no extra cost to you. Pricing data is synced from BerriAI/litellm&#x27;s open model cost map and is provided for estimation only.</div>
+    </div>
+  </footer>
+  <script src="../compare-dir.js" defer></script>
+</body>
+</html>

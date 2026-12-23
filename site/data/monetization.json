@@ -1,0 +1,94 @@
+{
+  "site_url": "https://akshitgupta-tech.github.io/tokenledger",
+  "site_name": "TokenLedger",
+  "tagline": "Live LLM API Cost, Caching, RAG Chunking & GPU Break-Even Workbench",
+  "product": {
+    "title": "LLM Cost-Guardrail & RAG Python Kit",
+    "version": "1.1",
+    "price": "$19",
+    "billing_note": "One-time download · MIT-friendly commercial use",
+    "tagline": "Zero-dependency Python 3.10+ toolkit for atomic LLM spend caps, cache-write & long-context math, multi-turn session simulation, RAG chunking, and lossless JSON token compaction.",
+    "checkout_url": "https://polar.sh",
+    "configured": false,
+    "cta_label": "Get the Python Kit — $19",
+    "unconfigured_label": "Preview Python Kit ($19 Ready-to-List)",
+    "features": [
+      "cost_guard.py — Atomic thread-safe USD budget caps, cache read/write + >200k long-context tiering, multi-turn session estimation, and resilient JSONL logging",
+      "rag_chunker.py — Recursive, Markdown-section, and sentence-aware chunkers plus strict token-budget context window packing",
+      "json_compactor.py — Lossless homogeneous JSON-array to compact delimited-table converter (35–55% fewer tokens) and prompt minifier",
+      "sync_prices.py + pricing_snapshot.json — Standalone CLI to refresh local pricing directly from BerriAI/litellm anytime",
+      "tests/test_kit.py — 10-test stdlib unittest suite including a 20-thread concurrency stress test and corrupt JSONL recovery"
+    ]
+  },
+  "affiliates": {
+    "selfhost": [
+      {
+        "name": "RunPod",
+        "url": "https://www.runpod.io/",
+        "summary": "Per-second serverless GPUs and dedicated pods for vLLM / SGLang inference.",
+        "tag": "GPU Cloud",
+        "sponsored": true
+      },
+      {
+        "name": "Vast.ai",
+        "url": "https://vast.ai/",
+        "summary": "Low-cost marketplace RTX 4090, L40S, and A100 instances for batch workloads.",
+        "tag": "Spot GPUs",
+        "sponsored": true
+      },
+      {
+        "name": "DigitalOcean GPU",
+        "url": "https://www.digitalocean.com/products/gpu-droplets",
+        "summary": "Simple fixed-rate GPU droplets with predictable bandwidth billing.",
+        "tag": "Dedicated",
+        "sponsored": true
+      }
+    ],
+    "rag": [
+      {
+        "name": "Qdrant Cloud",
+        "url": "https://qdrant.tech/cloud/",
+        "summary": "Managed Rust vector database with native int8 quantization and free starter tier.",
+        "tag": "Vector DB",
+        "sponsored": true
+      },
+      {
+        "name": "Supabase",
+        "url": "https://supabase.com/",
+        "summary": "Hosted Postgres with pgvector for combining app data and embeddings.",
+        "tag": "pgvector",
+        "sponsored": true
+      },
+      {
+        "name": "Cloudflare",
+        "url": "https://developers.cloudflare.com/vectorize/",
+        "summary": "Edge Vectorize index and Workers AI with generous free request tiers.",
+        "tag": "Edge RAG",
+        "sponsored": true
+      }
+    ],
+    "gateway": [
+      {
+        "name": "OpenRouter",
+        "url": "https://openrouter.ai/",
+        "summary": "Single OpenAI-compatible key with automatic fallback across frontier and open models.",
+        "tag": "Router",
+        "sponsored": true
+      },
+      {
+        "name": "Groq",
+        "url": "https://groq.com/",
+        "summary": "Ultra-low-latency LPU inference for fast tool calling and classification.",
+        "tag": "Fast Inference",
+        "sponsored": true
+      }
+    ]
+  },
+  "ads": {
+    "provider": "none",
+    "ethicalads_publisher": "",
+    "carbon_serve": "",
+    "carbon_placement": ""
+  },
+  "disclosure": "Partner links may earn a referral commission at no extra cost to you. Pricing data is synced from BerriAI/litellm's open model cost map and is provided for estimation only."
+}
